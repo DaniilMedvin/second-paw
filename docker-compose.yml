@@ -1,0 +1,44 @@
+name: second-paw
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: second_paw
+      POSTGRES_USER: second_paw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-second_paw}
+    # Только с этой машины: для dotnet run
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U second_paw"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Database=second_paw;Username=second_paw;Password=${POSTGRES_PASSWORD:-second_paw}
+      Staff__Login: ${STAFF_LOGIN:-staff}
+      Staff__Password: ${STAFF_PASSWORD:-second-paw-demo}
+      Photos__Path: /data/photos
+      Seed__Path: ${SEED_PATH-/seed}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8090}:8080"
+    volumes:
+      - photos:/data/photos
+      # Ключи cookie: без тома пересборка выкинет сотрудников из админки
+      - keys:/home/app/.aspnet/DataProtection-Keys
+
+volumes:
+  postgres:
+  photos:
+  keys:

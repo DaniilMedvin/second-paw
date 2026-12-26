@@ -1,0 +1,65 @@
+.admin { min-height: 100svh; background: var(--paper); }
+.admin-header { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; padding: 12px var(--gutter); background: var(--ink); color: #fff; }
+.admin-header svg { width: 128px; }
+.admin-header nav { display: flex; gap: 6px; flex: 1; }
+.admin-header nav a { padding: 10px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+.admin-header nav a:hover { background: rgb(255 255 255 / 0.12); }
+.admin-header nav a.active { background: var(--ochre); color: var(--ink); }
+.admin-header :focus-visible { outline-color: #fff; }
+.admin-demo { background: var(--sky); padding: 10px var(--gutter); font-size: 15px; font-weight: 500; }
+.admin main { max-width: 1240px; padding: 32px var(--gutter) 80px; }
+.admin h1 { font-size: clamp(32px, 3.4vw, 46px); }
+.admin .section-head { align-items: center; margin-bottom: 0; }
+.admin-message { min-height: 56px; padding: 14px 0; font-weight: 600; }
+.admin-empty { color: var(--muted); }
+.tabs { margin-top: 20px; }
+.tabs b { font-weight: 500; color: var(--muted); }
+
+.requests { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: start; }
+.requests ul { display: grid; gap: 4px; }
+.requests li button { width: 100%; text-align: left; border: 0; background: none; border-radius: 14px; padding: 12px 16px; display: grid; }
+.requests li button:hover { background: rgb(14 27 44 / 0.05); }
+.requests li button[aria-pressed='true'] { background: var(--sky); }
+.requests li span { font-size: 15px; color: var(--muted); }
+.request-card { background: #fff; border-radius: 22px; padding: clamp(20px, 3vw, 36px); display: grid; gap: 22px; }
+.request-card h2 { font-size: 30px; margin-bottom: 6px; }
+.request-about { font-size: 19px; line-height: 1.45; max-width: 38em; white-space: pre-line; }
+.request-card .facts { margin: 0; }
+.request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.request-actions p { font-size: 15px; color: var(--muted); flex-basis: 100%; }
+.request-card .field .button { margin-top: 10px; }
+
+.admin-pets { margin-top: 28px; border-top: 1px solid var(--line); }
+.admin-pets a { display: grid; grid-template-columns: 64px 1fr 1.4fr auto; align-items: center; gap: 20px; padding: 10px 8px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.admin-pets a:hover { background: #fff; }
+.admin-pets img, .admin-nophoto { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; background: var(--sky); }
+.status { font-size: 15px; font-weight: 600; border-radius: 10px; padding: 5px 12px; background: var(--sky); }
+.status[data-status='meeting'] { background: var(--ochre); }
+.status[data-status='home'] { background: rgb(14 27 44 / 0.08); }
+
+.editor { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
+.editor form, .editor aside { display: grid; gap: 22px; }
+.editor form > .button { justify-self: start; }
+.editor-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.editor aside h2 { font-size: 22px; margin-bottom: 12px; }
+.editor-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.editor-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.editor-photos div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font-size: 15px; }
+.editor-photos .link { font-weight: 400; }
+.upload { position: relative; cursor: pointer; }
+.upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upload:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.danger { color: var(--danger); justify-self: start; }
+
+.login { min-height: 100svh; display: grid; place-items: center; padding: 20px; background: var(--blue); }
+.login form { width: min(420px, 100%); display: grid; gap: 20px; background: var(--paper); padding: 32px; border-radius: 26px; }
+.login svg { width: 150px; }
+.login h1 { font-size: 32px; }
+
+@media (max-width: 860px) {
+  .requests, .editor, .editor-row { grid-template-columns: 1fr; }
+  .admin-pets a { grid-template-columns: 56px 1fr auto; gap: 4px 14px; }
+  .admin-pets a > :first-child { grid-row: span 2; width: 56px; height: 56px; }
+  .admin-pets a > :nth-child(3) { grid-row: 2; grid-column: 2; font-size: 15px; }
+  .admin-pets .status { grid-row: 1 / span 2; grid-column: 3; }
+}

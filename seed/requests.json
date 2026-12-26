@@ -1,0 +1,93 @@
+[
+  {
+    "pet": "Бублик",
+    "name": "Марта Гнатюк",
+    "phone": "+380 00 000 00 01",
+    "email": "marta@mail.example",
+    "housing": "house",
+    "hasKids": true,
+    "hasPets": false,
+    "about": "Живём с мужем и сыном девяти лет под Львовом, двор огорожен. Раньше был лабрадор, прожил с нами четырнадцать лет. Гулять готовы дважды в день.",
+    "status": "new",
+    "note": "",
+    "hoursAgo": 3
+  },
+  {
+    "pet": "Барон",
+    "name": "Остап Мельник",
+    "phone": "+380 00 000 00 02",
+    "email": "ostap@mail.example",
+    "housing": "flat",
+    "hasKids": false,
+    "hasPets": false,
+    "about": "Работаю из дома, живу один. Про протез прочитал, ухаживать готов. Хочу сначала просто прийти и посидеть рядом.",
+    "status": "new",
+    "note": "",
+    "hoursAgo": 9
+  },
+  {
+    "pet": "Бублик",
+    "name": "Ирина Левченко",
+    "phone": "+380 00 000 00 03",
+    "email": "iryna@mail.example",
+    "housing": "rented",
+    "hasKids": false,
+    "hasPets": true,
+    "about": "Снимаю квартиру, хозяин письменно согласен на собаку. Есть спокойная кошка пяти лет.",
+    "status": "new",
+    "note": "Попросить копию согласия хозяина квартиры",
+    "hoursAgo": 27
+  },
+  {
+    "pet": "Кекс",
+    "name": "Андрей Коваль",
+    "phone": "+380 00 000 00 04",
+    "email": "andrii@mail.example",
+    "housing": "house",
+    "hasKids": true,
+    "hasPets": false,
+    "about": "Ищем собаку, с которой можно ходить в горы. Дочери двенадцать, она сама нашла Кекса на сайте.",
+    "status": "meeting",
+    "note": "Знакомство в субботу в 11:00, придут всей семьёй",
+    "hoursAgo": 50
+  },
+  {
+    "pet": "Луна",
+    "name": "София Романюк",
+    "phone": "+380 00 000 00 05",
+    "email": "sofiia@mail.example",
+    "housing": "flat",
+    "hasKids": false,
+    "hasPets": true,
+    "about": "Дома уже живёт кот трёх лет, ему скучно одному. Окна затянуты сеткой.",
+    "status": "meeting",
+    "note": "Берём переноску и плед с запахом её кота",
+    "hoursAgo": 74
+  },
+  {
+    "pet": "Джек",
+    "name": "Павел Сыч",
+    "phone": "+380 00 000 00 06",
+    "email": "pavlo@mail.example",
+    "housing": "flat",
+    "hasKids": false,
+    "hasPets": false,
+    "about": "Хочу собаку, дома бываю в основном по выходным, в будни она будет одна.",
+    "status": "declined",
+    "note": "Предложили познакомиться с Тигрой, думает",
+    "hoursAgo": 120
+  },
+  {
+    "pet": "Лис",
+    "name": "Богдан Иванович",
+    "phone": "+380 00 000 00 07",
+    "email": "bohdan@mail.example",
+    "housing": "flat",
+    "hasKids": false,
+    "hasPets": false,
+    "about": "Я на пенсии, гуляю каждый день в семь утра и в шесть вечера. Одному стало слишком тихо.",
+    "status": "approved",
+    "note": "Звонили через месяц: всё хорошо",
+    "hoursAgo": 1900
+  }
+]

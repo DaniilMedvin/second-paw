@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState } from 'react'
+import { asset } from '../utils/asset.ts'
+
+export type Step = { title: string; text: string; image: string; position?: string }
+
+// Поводок проходит через секцию змейкой за фотографиями и тянется вслед за прокруткой
+export function Path({ steps }: { steps: Step[] }) {
+  const root = useRef<HTMLDivElement>(null)
+  const line = useRef<SVGPathElement>(null)
+  const [size, setSize] = useState({ w: 0, h: 0 })
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry!.contentRect
+      setSize({ w: Math.round(width), h: Math.round(height) })
+    })
+    observer.observe(root.current!)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const draw = () => {
+      frame = 0
+      const box = root.current!.getBoundingClientRect()
+      const progress = (window.innerHeight * 0.72 - box.top) / box.height
+      line.current!.style.strokeDashoffset = String(1 - Math.min(1, Math.max(0, progress)))
+    }
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(draw)
+    }
+    draw()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [size])
+
+  return (
+    <div className="path" ref={root}>
+      <svg className="path-line" width={size.w} height={size.h} aria-hidden="true">
+        <path ref={line} pathLength={1} d={size.w ? snake(size.w, size.h, steps.length) : ''} />
+      </svg>
+      <ol>
+        {steps.map((step) => (
+          <li key={step.title}>
+            <div className="path-text">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+            <img
+              src={asset(`img/${step.image}-960.webp`)}
+              srcSet={`${asset(`img/${step.image}-960.webp`)} 960w, ${asset(`img/${step.image}-1920.webp`)} 1920w`}
+              sizes="(max-width: 760px) 90vw, 42vw"
+              style={{ objectPosition: step.position }}
+              alt=""
+              loading="lazy"
+            />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+function snake(w: number, h: number, count: number) {
+  if (w < 760) return `M14 0V${h}`
+  const row = h / count
+  const reach = w * 0.32
+  let d = `M${w / 2} 0`
+  for (let i = 0; i < count; i++) {
+    const side = i % 2 ? -1 : 1
+    const x = w / 2 + side * reach
+    d += `C${x} ${row * (i + 0.15)} ${x} ${row * (i + 0.85)} ${w / 2} ${row * (i + 1)}`
+  }
+  return d
+}
