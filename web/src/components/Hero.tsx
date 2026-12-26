@@ -4,7 +4,9 @@ import type { PetFilter, PetSummary } from '../api/types.ts'
 import { plural } from '../utils/labels.ts'
 import { matches, toQuery } from '../utils/petFilter.ts'
 import { asset } from '../utils/asset.ts'
+import { prefersStill } from '../utils/prefersStill.ts'
 import { Loop } from './Loop.tsx'
+import { PauseButton } from './PauseButton.tsx'
 
 // Координаты ролика 1600×900, концы уходят за края экрана
 const LEASH =
@@ -12,6 +14,7 @@ const LEASH =
 
 export function Hero({ pets }: { pets?: PetSummary[] }) {
   const [filter, setFilter] = useState<PetFilter>({})
+  const [isPaused, setPaused] = useState(prefersStill)
   const navigate = useNavigate()
   const waiting = pets?.filter((p) => p.status === 'lookingForHome' && matches(p, filter, new Date())).length
 
@@ -28,8 +31,9 @@ export function Hero({ pets }: { pets?: PetSummary[] }) {
             <path pathLength={1} d={LEASH} />
           </g>
         </svg>
-        <Loop name="hero" className="hero-video" />
+        <Loop name="hero" className="hero-video" isPaused={isPaused} />
       </div>
+      <PauseButton isPaused={isPaused} onChange={setPaused} />
 
       <h1>Найдите собаку или&nbsp;кошку, с&nbsp;которой вам по&nbsp;пути</h1>
 

@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { prefersStill } from '../utils/prefersStill.ts'
 import { Loop } from './Loop.tsx'
+import { PauseButton } from './PauseButton.tsx'
 
 const MOODS = [
   ['walk', 'ждать, когда бросят тарелку'],
@@ -11,11 +13,12 @@ const MOODS = [
 
 export function Moods() {
   const [active, setActive] = useState<string>('walk')
+  const [isPaused, setPaused] = useState(prefersStill)
 
   return (
     <section className="moods" aria-labelledby="moods-title">
       {MOODS.map(([name]) => (
-        <Loop key={name} name={name} isActive={name === active} />
+        <Loop key={name} name={name} isActive={name === active} isPaused={isPaused} />
       ))}
       <div className="moods-text">
         <h2 id="moods-title">Кто-то из них любит</h2>
@@ -33,6 +36,7 @@ export function Moods() {
           ))}
         </div>
       </div>
+      <PauseButton isPaused={isPaused} onChange={setPaused} />
     </section>
   )
 }

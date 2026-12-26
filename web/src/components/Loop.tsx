@@ -1,17 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { asset } from '../utils/asset.ts'
+import { prefersStill } from '../utils/prefersStill.ts'
+import { PauseButton } from './PauseButton.tsx'
 
-const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+type Props = { name: string; className?: string; isActive?: boolean; isPaused?: boolean }
 
-type Props = { name: string; className?: string; isActive?: boolean }
-
-// Ролик без звука по кругу: играет, только пока виден
-export function Loop({ name, className = '', isActive = true }: Props) {
+// Ролик без звука по кругу: играет, только пока виден. С isPaused кнопку паузы рисует родитель
+export function Loop({ name, className = '', isActive = true, isPaused }: Props) {
   const video = useRef<HTMLVideoElement>(null)
+  const [ownPaused, setOwnPaused] = useState(prefersStill)
+  const isStopped = isPaused ?? ownPaused
 
   useEffect(() => {
     const element = video.current!
-    if (!isActive || prefersStill()) {
+    if (!isActive || isStopped) {
       element.pause()
       return
     }
@@ -22,7 +24,7 @@ export function Loop({ name, className = '', isActive = true }: Props) {
     })
     observer.observe(element)
     return () => observer.disconnect()
-  }, [isActive])
+  }, [isActive, isStopped])
 
   return (
     <div className={`loop ${className}`} data-active={isActive || undefined}>
@@ -30,6 +32,7 @@ export function Loop({ name, className = '', isActive = true }: Props) {
         <source src={asset(`video/${name}.webm`)} type="video/webm" />
         <source src={asset(`video/${name}.mp4`)} type="video/mp4" />
       </video>
+      {isPaused === undefined && <PauseButton isPaused={ownPaused} onChange={setOwnPaused} />}
     </div>
   )
 }

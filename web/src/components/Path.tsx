@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset } from '../utils/asset.ts'
+import { prefersStill } from '../utils/prefersStill.ts'
 
 export type Step = { title: string; text: string; image: string; position?: string }
 
@@ -20,7 +21,7 @@ export function Path({ steps }: { steps: Step[] }) {
   }, [])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersStill()) return
     let frame = 0
     const draw = () => {
       frame = 0
