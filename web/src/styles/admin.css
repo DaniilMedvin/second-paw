@@ -1,13 +1,13 @@
-.admin { min-height: 100svh; background: var(--paper); }
-.admin-header { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; padding: 12px var(--gutter); background: var(--ink); color: #fff; }
+.admin { --side: max(var(--gutter), (100% - 1240px) / 2 + var(--gutter)); min-height: 100svh; background: var(--paper); }
+.admin-header { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; padding: 12px var(--side); background: var(--ink); color: #fff; }
 .admin-header svg { width: 128px; }
 .admin-header nav { display: flex; gap: 6px; flex: 1; }
 .admin-header nav a { padding: 10px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; }
 .admin-header nav a:hover { background: rgb(255 255 255 / 0.12); }
 .admin-header nav a.active { background: var(--ochre); color: var(--ink); }
 .admin-header :focus-visible { outline-color: #fff; }
-.admin-demo { background: var(--sky); padding: 10px var(--gutter); font-size: 15px; font-weight: 500; }
-.admin main { max-width: 1240px; padding: 32px var(--gutter) 80px; }
+.admin-demo { background: var(--sky); padding: 10px var(--side); font-size: 15px; font-weight: 500; }
+.admin main { padding: 32px var(--side) 80px; }
 .admin h1 { font-size: clamp(32px, 3.4vw, 46px); }
 .admin .section-head { align-items: center; margin-bottom: 0; }
 .admin-message { min-height: 56px; padding: 14px 0; font-weight: 600; }

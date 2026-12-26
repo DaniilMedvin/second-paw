@@ -55,7 +55,10 @@
 .path-title { max-width: 12em; margin-bottom: clamp(32px, 5vw, 72px); }
 .path { position: relative; }
 .path-line { position: absolute; inset: 0; overflow: visible; }
-.path-line path { fill: none; stroke: var(--ochre); stroke-width: 44; stroke-dasharray: 1; stroke-linecap: butt; }
+.path-line > path { fill: none; stroke: var(--ochre); stroke-width: 44; stroke-dasharray: 1; stroke-linecap: butt; }
+.path-tag { fill: var(--ink); rotate: 14deg; transition: scale 0.45s cubic-bezier(0.2, 1.3, 0.4, 1), rotate 0.45s ease-out; }
+.path-tag circle { fill: var(--ochre); }
+.path-tag.waiting { scale: 0; rotate: -40deg; }
 .path ol { position: relative; }
 .path li { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: clamp(420px, 42vw, 600px); }
 .path li img { width: 78%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--round); justify-self: end; }
@@ -98,7 +101,7 @@
   .fresh > :first-child .pet-card-photo, .fresh > :last-child .pet-card-photo { aspect-ratio: 5 / 4; }
   .moods::after { background: linear-gradient(0deg, rgb(8 16 27 / 0.86), rgb(8 16 27 / 0.35) 70%, rgb(8 16 27 / 0.5)); }
   .moods-text { padding-bottom: 76px; }
-  .path-line path { stroke-width: 14; }
+  .path-line > path { stroke-width: 14; }
   .path li, .path li:nth-child(n) { grid-template-columns: 1fr; gap: 20px; min-height: 0; padding: 0 0 56px 44px; }
   .path li:nth-child(n) .path-text { order: 0; width: auto; justify-self: start; }
   .path li img { width: 100%; }

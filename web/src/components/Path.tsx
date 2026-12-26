@@ -7,6 +7,7 @@ export type Step = { title: string; text: string; image: string; position?: stri
 export function Path({ steps }: { steps: Step[] }) {
   const root = useRef<HTMLDivElement>(null)
   const line = useRef<SVGPathElement>(null)
+  const tag = useRef<SVGGElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
 
   useEffect(() => {
@@ -26,6 +27,7 @@ export function Path({ steps }: { steps: Step[] }) {
       const box = root.current!.getBoundingClientRect()
       const progress = (window.innerHeight * 0.72 - box.top) / box.height
       line.current!.style.strokeDashoffset = String(1 - Math.min(1, Math.max(0, progress)))
+      tag.current!.classList.toggle('waiting', progress < 1)
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(draw)
@@ -44,6 +46,17 @@ export function Path({ steps }: { steps: Step[] }) {
     <div className="path" ref={root}>
       <svg className="path-line" width={size.w} height={size.h} aria-hidden="true">
         <path ref={line} pathLength={1} d={size.w ? snake(size.w, size.h, steps.length) : ''} />
+        {/* Жетон-лапка на конце поводка, появляется, когда лента дошла */}
+        <g transform={size.w < 760 ? `translate(14 ${size.h}) scale(0.5)` : `translate(${size.w / 2} ${size.h})`}>
+          <g className="path-tag" ref={tag}>
+            <circle r="52" />
+            <path d="M0 -4C12 -4 27 11 27 22C27 32 18 34 11 31C4 28 -4 28 -11 31C-18 34 -27 32 -27 22C-27 11 -12 -4 0 -4Z" />
+            <ellipse cx="-27" cy="-5" rx="7.5" ry="10.5" transform="rotate(-28 -27 -5)" />
+            <ellipse cx="-10.5" cy="-20" rx="8" ry="11.5" transform="rotate(-8 -10.5 -20)" />
+            <ellipse cx="10.5" cy="-20" rx="8" ry="11.5" transform="rotate(8 10.5 -20)" />
+            <ellipse cx="27" cy="-5" rx="7.5" ry="10.5" transform="rotate(28 27 -5)" />
+          </g>
+        </g>
       </svg>
       <ol>
         {steps.map((step) => (
