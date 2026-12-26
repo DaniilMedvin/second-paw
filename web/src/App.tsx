@@ -5,7 +5,6 @@ import { Header } from './components/Header.tsx'
 import { AdoptionPage } from './pages/AdoptionPage.tsx'
 import { CatalogPage } from './pages/CatalogPage.tsx'
 import { ContactsPage } from './pages/ContactsPage.tsx'
-import { CreditsPage } from './pages/CreditsPage.tsx'
 import { HelpPage } from './pages/HelpPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
@@ -31,7 +30,6 @@ export function App() {
         <Route path="adoption" element={<AdoptionPage />} />
         <Route path="help" element={<HelpPage />} />
         <Route path="contacts" element={<ContactsPage />} />
-        <Route path="credits" element={<CreditsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -28,4 +28,4 @@ docker compose up --build
 
 The site on GitHub Pages is the same frontend without a server: `web/src/api/demo.ts` replaces the API and keeps the data in your browser, and the admin area opens with one button.
 
-This is a demo: the shelter, its pets and contacts are made up, and nobody receives the forms. The photos are from Wikimedia Commons and the videos from Mixkit, see [CREDITS.md](CREDITS.md). The site is in Russian.
+Study project: the shelter, pets and forms are made up. For photo and video authors, see [CREDITS.md](CREDITS.md). The site is in Russian.

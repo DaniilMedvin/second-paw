@@ -71,7 +71,7 @@
 .wide-loop { height: min(72svh, 720px); border-radius: var(--round); margin-top: clamp(32px, 4vw, 56px); }
 .wide-loop video { object-position: 50% 40%; }
 .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(32px, 6vw, 96px); padding-block: clamp(56px, 7vw, 100px); }
-.ways h2, .needs h2, .contacts h2, .credits h2 { font-size: clamp(25px, 2.4vw, 36px); margin-bottom: 12px; }
+.ways h2, .needs h2, .contacts h2 { font-size: clamp(25px, 2.4vw, 36px); margin-bottom: 12px; }
 .ways p { max-width: 32em; }
 .needs { background: var(--sky); border-radius: var(--round); padding: clamp(28px, 4vw, 60px); }
 .needs ul { margin: 20px 0 32px; }
@@ -85,8 +85,6 @@
 .contacts-loop { height: min(78svh, 780px); border-radius: var(--round); position: sticky; top: 24px; }
 .contacts-loop video { object-position: 62% 50%; }
 
-.credits h2 { margin-top: 44px; }
-.credits li { padding: 6px 0; }
 
 @media (max-width: 1100px) {
   .catalog { grid-template-columns: repeat(3, 1fr); }

@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import { isDemo } from '../api/index.ts'
 import { Logo } from './Logo.tsx'
 
 export function Footer() {
@@ -21,14 +20,10 @@ export function Footer() {
         </nav>
         <nav aria-label="Служебное">
           <Link to="/admin">Для сотрудников</Link>
-          <Link to="/credits">Авторы фото и видео</Link>
         </nav>
       </div>
       <Logo className="footer-logo" />
-      <p className="footer-note">
-        Second Paw придуман для портфолио: приют, адрес и телефоны вымышлены.
-        {isDemo && ' Анкеты остаются в вашем браузере и никуда не отправляются.'}
-      </p>
+      <p className="footer-note">Учебный проект: приют, питомцы и анкеты вымышлены.</p>
     </footer>
   )
 }
