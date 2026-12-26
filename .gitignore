@@ -2,7 +2,7 @@ bin/
 obj/
 node_modules/
 dist/
-data/
+/src/SecondPaw.Api/data/
 .env
 *.local
 *.local.*
