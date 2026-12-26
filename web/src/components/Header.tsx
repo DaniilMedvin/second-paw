@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { isDemo } from '../api/index.ts'
 import { Logo } from './Logo.tsx'
 
 const LINKS = [
@@ -40,7 +41,11 @@ export function Header() {
       <Link className="header-logo" to="/" aria-label="Second Paw, на главную">
         <Logo />
       </Link>
-      <Link className="button header-cta" to="/pets">Выбрать питомца</Link>
+      <div className="header-side">
+        {/* В демо админка на виду, в полной версии ссылка только в подвале */}
+        {isDemo && <Link to="/admin">Админка</Link>}
+        <Link className="button" to="/pets">Выбрать питомца</Link>
+      </div>
       <button className="header-burger" type="button" aria-label="Открыть меню" onClick={() => menu.current?.showModal()}>
         <span /><span />
       </button>
@@ -51,6 +56,7 @@ export function Header() {
           {LINKS.map(([to, label]) => (
             <Link key={to} to={to} onClick={() => menu.current?.close()}>{label}</Link>
           ))}
+          {isDemo && <Link to="/admin">Админка</Link>}
         </nav>
       </dialog>
     </header>

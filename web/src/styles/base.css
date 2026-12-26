@@ -117,7 +117,9 @@ main:focus { outline: none; }
 .header-links a { text-decoration: none; padding-block: 12px; white-space: nowrap; }
 .header-links a:hover, .header-links a.active { text-decoration: underline; text-decoration-thickness: 1.5px; }
 .header-logo svg { width: 164px; }
-.header-cta { justify-self: end; }
+.header-side { justify-self: end; display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
+.header-side a:not(.button) { font-size: 15px; font-weight: 500; text-decoration: none; padding-block: 12px; }
+.header-side a:not(.button):hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
 .header-burger { display: none; }
 .menu { border: 0; }
 
@@ -143,7 +145,7 @@ main:focus { outline: none; }
 
 @media (max-width: 1100px) {
   .header { grid-template-columns: 1fr auto; padding: 8px 8px 8px 18px; }
-  .header-links, .header-cta { display: none; }
+  .header-links, .header-side { display: none; }
   .header-logo { justify-self: start; }
   .header-burger { display: grid; gap: 7px; place-content: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--ink); }
   .header-burger span { width: 20px; height: 2px; border-radius: 2px; background: #fff; }
