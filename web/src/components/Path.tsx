@@ -47,7 +47,7 @@ export function Path({ steps }: { steps: Step[] }) {
       <svg className="path-line" width={size.w} height={size.h} aria-hidden="true">
         <path ref={line} pathLength={1} d={size.w ? snake(size.w, size.h, steps.length) : ''} />
         {/* Жетон-лапка на конце поводка, появляется, когда лента дошла */}
-        <g transform={size.w < 760 ? `translate(14 ${size.h}) scale(0.5)` : `translate(${size.w / 2} ${size.h})`}>
+        <g transform={isNarrow() ? `translate(14 ${size.h}) scale(0.5)` : `translate(${size.w / 2} ${size.h})`}>
           <g className="path-tag" ref={tag}>
             <circle r="52" />
             <path d="M0 -4C12 -4 27 11 27 22C27 32 18 34 11 31C4 28 -4 28 -11 31C-18 34 -27 32 -27 22C-27 11 -12 -4 0 -4Z" />
@@ -80,12 +80,16 @@ export function Path({ steps }: { steps: Step[] }) {
   )
 }
 
+// Та же граница, что в home.css
+const isNarrow = () => window.matchMedia('(max-width: 760px)').matches
+
 function snake(w: number, h: number, count: number) {
-  if (w < 760) return `M14 0V${h}`
+  if (isNarrow()) return `M14 0V${h}`
   const row = h / count
   const reach = w * 0.32
-  let d = `M${w / 2} 0`
-  for (let i = 0; i < count; i++) {
+  // Начало спрятано за серединой первого фото
+  let d = `M${w * 0.805} ${row * 0.5}C${w * 0.805} ${row * 0.7} ${w / 2 + reach} ${row * 0.85} ${w / 2} ${row}`
+  for (let i = 1; i < count; i++) {
     const side = i % 2 ? -1 : 1
     const x = w / 2 + side * reach
     d += `C${x} ${row * (i + 0.15)} ${x} ${row * (i + 0.85)} ${w / 2} ${row * (i + 1)}`

@@ -14,7 +14,6 @@
 .hero .hero-video { position: absolute; inset: 0; overflow: visible; }
 /* Маска по псам: края студийного фона в кадре темнее середины и оставляли бы след */
 .hero-video video { mix-blend-mode: multiply; mask: url('/img/hero-video-mask.webp') center / 100% 100%; }
-.hero-video .loop-toggle { bottom: 96px; }
 
 .hero h1 { position: absolute; top: clamp(92px, 12.5svh, 130px); left: var(--gutter); max-width: 13.5em; animation: rise 0.9s var(--ease) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
@@ -41,7 +40,6 @@
 .moods .loop { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
 .moods .loop[data-active] { opacity: 1; }
 .moods .loop:not([data-active]) { pointer-events: none; }
-.moods .loop-toggle { z-index: 2; }
 .moods::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 16 27 / 0.82), rgb(8 16 27 / 0.5) 45%, rgb(8 16 27 / 0) 75%); pointer-events: none; }
 .moods-text { position: absolute; inset: 0 auto 0 0; z-index: 1; width: min(720px, 100%); padding: clamp(28px, 4vw, 56px) var(--gutter); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
 .moods h2 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; }
@@ -49,13 +47,12 @@
 .moods-list button { background: none; border: 0; padding: 7px 0; text-align: left; font-size: clamp(27px, 3.5vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: rgb(255 255 255 / 0.66); transition: color 0.3s; }
 .moods-list button[aria-pressed='true'] { color: #fff; }
 .moods :focus-visible { outline-color: #fff; }
-.moods .loop-toggle { background: #fff; color: var(--ink); }
 
 /* Поводок между шагами */
 .path-title { max-width: 12em; margin-bottom: clamp(32px, 5vw, 72px); }
 .path { position: relative; }
 .path-line { position: absolute; inset: 0; overflow: visible; }
-.path-line > path { fill: none; stroke: var(--ochre); stroke-width: 44; stroke-dasharray: 1; stroke-linecap: butt; }
+.path-line > path { fill: none; stroke: var(--ochre); stroke-width: 44; stroke-dasharray: 1; stroke-linecap: round; }
 .path-tag { fill: var(--ink); rotate: 14deg; transition: scale 0.45s cubic-bezier(0.2, 1.3, 0.4, 1), rotate 0.45s ease-out; }
 .path-tag circle { fill: var(--ochre); }
 .path-tag.waiting { scale: 0; rotate: -40deg; }
@@ -86,7 +83,6 @@
 }
 
 @media (max-width: 900px) {
-  .hero-video .loop-toggle { bottom: 14px; right: 11%; }
   .hero { height: auto; min-height: calc(100svh - 2 * var(--gap)); max-height: none; display: flex; flex-direction: column; }
   .hero h1 { position: relative; top: auto; left: auto; padding: 92px 20px 0; }
   .hero-stage { position: relative; order: 1; left: -16%; margin: auto 0 0; height: auto; width: 128%; flex: none; }
@@ -95,7 +91,6 @@
 
 @media (max-width: 760px) {
   .hero-stage { left: -36%; width: 172%; }
-  .hero-video .loop-toggle { right: 23%; }
   .fresh { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
   .fresh .pet-card-photo { height: auto; aspect-ratio: 4 / 5; }
   .fresh > :first-child .pet-card-photo, .fresh > :last-child .pet-card-photo { aspect-ratio: 5 / 4; }
